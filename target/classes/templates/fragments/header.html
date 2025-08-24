@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <!-- Header Fragment -->
+    <div th:fragment="header">
+      <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+          <!-- Logo -->
+          <a class="navbar-brand" th:href="@{/}">NykaaClone</a>
+
+          <!-- Search -->
+          <form class="d-flex" th:action="@{/products/search}" method="get">
+            <input class="form-control me-2" name="q" placeholder="Search for products, brands..." />
+            <button class="btn btn-outline-success" type="submit">Search</button>
+          </form>
+
+          <!-- Right Menu -->
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" th:href="@{/cart}">
+                Cart <span class="badge bg-secondary" th:text="${session.cartSize ?: 0}">0</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" th:href="@{/login}">Login</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </body>
+</html>

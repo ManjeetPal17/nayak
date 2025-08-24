@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${product.id == null ? 'Add Product' : 'Edit Product'}"></title>
+    <style>
+        .form-container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select, button { width: 100%; padding: 8px; margin-top: 5px; }
+        img.preview { margin-top: 10px; max-height: 150px; border-radius: 8px; }
+        .btn { margin-top: 15px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h1 th:text="${product.id == null ? 'Add Product' : 'Edit Product'}"></h1>
+
+    <form th:action="@{/admin/products}" 
+          th:object="${product}" 
+          method="post" 
+          enctype="multipart/form-data">
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <label for="name">Name:</label>
+        <input type="text" th:field="*{name}" required/>
+
+        <label for="brand">Brand:</label>
+        <input type="text" th:field="*{brand}" required/>
+
+        <label for="price">Price:</label>
+        <input type="number" step="0.01" th:field="*{price}" required/>
+
+        <label for="category">Category:</label>
+        <input type="text" th:field="*{category}"/>
+
+        <label for="imageFile">Product Image:</label>
+        <input type="file" name="imageFile" accept="image/*"/>
+
+        <!-- Show preview if editing and product already has an image -->
+        <div th:if="${product.imageUrl != null}">
+            <p>Current Image:</p>
+            <img th:src="@{${product.imageUrl}}" alt="Product Image" class="preview"/>
+        </div>
+
+        <button type="submit" class="btn">Save</button>
+    </form>
+
+    <a th:href="@{/admin/dashboard}">⬅ Back to Dashboard</a>
+</div>
+</body>
+</html>

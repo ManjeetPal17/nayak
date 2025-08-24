@@ -1,0 +1,26 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><title th:text="${p.name}">Product</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/></head>
+<body>
+  <div th:insert="fragments/header :: header"></div>
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-md-5">
+        <img th:src="@{${p.imageUrl}}" class="img-fluid" alt="" />
+      </div>
+      <div class="col-md-7">
+        <h2 th:text="${p.name}">Name</h2>
+        <h5 th:text="${p.brand}">Brand</h5>
+        <p th:text="${p.description}">Desc</p>
+        <p><strong>₹<span th:text="${#numbers.formatDecimal(p.price,1,2)}"></span></strong>
+           <small class="text-muted"><s th:text="${#numbers.formatDecimal(p.mrp,1,2)}"></s></small></p>
+        <form th:action="@{/cart/add}" method="post">
+          <input type="hidden" name="productId" th:value="${p.id}" />
+          <button class="btn btn-primary">Add to cart</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
